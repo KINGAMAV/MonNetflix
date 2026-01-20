@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinéTrail - Bandes-Annonces</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ciné<span>Trail</span></h1>
+        
+        <div class="search-box">
+            <input type="text" id="movieInput" placeholder="Rechercher un film (ex: Inception)...">
+            <button id="searchBtn">Rechercher</button>
+        </div>
+
+        <div id="loader" class="hidden">Chargement du film...</div>
+
+        <div id="movieContent" class="hidden">
+            <div class="movie-info">
+                <img id="moviePoster" src="" alt="Affiche">
+                <div class="details">
+                    <h2 id="movieTitle"></h2>
+                    <p id="movieDesc"></p>
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <iframe id="trailerVideo" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
