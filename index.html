@@ -3,27 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CinéTrail - Bandes-Annonces</title>
+    <title>Mon Netflix - Bandes-Annonces</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
-        <h1>Ciné<span>Trail</span></h1>
+        <div class="logo-container">
+            <img src="logo.png" alt="Mon Netflix Logo" class="app-logo">
+            <h1>Mon <span>Netflix</span></h1>
+            <p class="subtitle">Bandes-Annonces</p>
+        </div>
         
-        <div class="search-box">
-            <input type="text" id="movieInput" placeholder="Rechercher un film (ex: Inception)...">
-            <button id="searchBtn">Rechercher</button>
+        <!-- Sélecteur de mode -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="search">Recherche</button>
+            <button class="mode-btn" data-mode="mood">Par Humeur</button>
         </div>
 
-        <div id="loader" class="hidden">Chargement du film...</div>
+        <!-- Mode recherche classique -->
+        <div id="searchMode" class="search-mode">
+            <div class="search-box">
+                <input type="text" id="movieInput" placeholder="Rechercher un film (ex: Inception)...">
+                <button id="searchBtn">Rechercher</button>
+            </div>
+        </div>
 
+        <!-- Mode sélection par humeur -->
+        <div id="moodMode" class="mood-mode hidden">
+            <h3>Comment vous sentez-vous aujourd'hui ?</h3>
+            <div class="mood-grid">
+                <button class="mood-btn" data-mood="happy">😊 Joyeux</button>
+                <button class="mood-btn" data-mood="sad">😢 Triste</button>
+                <button class="mood-btn" data-mood="excited">🤩 Excité</button>
+                <button class="mood-btn" data-mood="romantic">💕 Romantique</button>
+                <button class="mood-btn" data-mood="scared">😱 Effrayé</button>
+                <button class="mood-btn" data-mood="thoughtful">🤔 Réfléchi</button>
+                <button class="mood-btn" data-mood="adventurous">🌍 Aventureux</button>
+                <button class="mood-btn" data-mood="relaxed">😌 Détendu</button>
+            </div>
+        </div>
+
+        <div id="loader" class="hidden">Chargement des films...</div>
+
+        <!-- Résultats multiples -->
+        <div id="searchResults" class="search-results hidden">
+            <h3>Résultats de recherche</h3>
+            <div id="resultsGrid" class="results-grid"></div>
+        </div>
+
+        <!-- Détails du film sélectionné -->
         <div id="movieContent" class="hidden">
+            <button id="backBtn" class="back-btn">← Retour aux résultats</button>
+            
             <div class="movie-info">
                 <img id="moviePoster" src="" alt="Affiche">
                 <div class="details">
                     <h2 id="movieTitle"></h2>
+                    <p class="movie-meta">
+                        <span id="movieYear"></span>
+                        <span id="movieRating"></span>
+                    </p>
                     <p id="movieDesc"></p>
+                    <div class="genres" id="movieGenres"></div>
                 </div>
             </div>
             
